@@ -1,0 +1,104 @@
+{
+  "$schema": "/home/agent/.config/opencode/skills/plugin/open-bot.plugin.schema.json",
+  "id": "openreel-video",
+  "name": "OpenReel Video",
+  "version": "0.1.0",
+  "description": "OpenReel Video — professional browser-based video editor (CapCut-class: multi-track timeline, text, effects, color grading, MP4/WebM export). 100% local, fully embedded, no watermark.",
+  "author": "M2Tech-Solutions",
+  "repo": "M2Tech-Solutions/openreel-video",
+  "category": "media",
+  "tags": [
+    "video",
+    "editor",
+    "openreel",
+    "timeline",
+    "export"
+  ],
+  "compatibility": {
+    "minApiVersion": "1.1.0"
+  },
+  "configs": [
+    {
+      "key": "cfaccountid",
+      "label": "Cloudflare account ID (Workers AI)",
+      "type": "string",
+      "def": ""
+    },
+    {
+      "key": "aimodel",
+      "label": "Modèle IA (Workers AI)",
+      "type": "string",
+      "def": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+    }
+  ],
+  "files": [
+    {
+      "name": "server.ts",
+      "source": "server/server.ts",
+      "exec": true
+    },
+    {
+      "name": "archive.ts",
+      "source": "server/archive.ts",
+      "exec": false
+    },
+    {
+      "name": "index.html",
+      "source": "server/index.html",
+      "exec": false
+    },
+    {
+      "name": "app.ts",
+      "source": "server/app.ts",
+      "exec": false
+    },
+    {
+      "name": "styles.css",
+      "source": "server/styles.css",
+      "exec": false
+    },
+    {
+      "name": "tour.json",
+      "source": "server/tour.json",
+      "exec": false
+    },
+    {
+      "name": "openreel-bundle-aa.txt",
+      "source": "server/openreel-bundle-aa.txt",
+      "exec": false
+    },
+    {
+      "name": "openreel-bundle-ab.txt",
+      "source": "server/openreel-bundle-ab.txt",
+      "exec": false
+    },
+    {
+      "name": "openreel-bundle-ac.txt",
+      "source": "server/openreel-bundle-ac.txt",
+      "exec": false
+    }
+  ],
+  "dashboard": {
+    "pages": {
+      "entry": "server.ts",
+      "ui": "server/index.html"
+    },
+    "tabs": [
+      {
+        "id": "editor",
+        "title": "OpenReel Video",
+        "icon": "🎬",
+        "kind": "app",
+        "path": "/"
+      }
+    ],
+    "tours": [
+      {
+        "id": "openreel-tour",
+        "title": "English · Français",
+        "source": "server/tour.json",
+        "trigger": "first-open"
+      }
+    ]
+  }
+}

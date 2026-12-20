@@ -1,0 +1,45 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OpenReel Video</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span id="status-dot" class="dot"></span>
+        <span class="brand-name">OpenReel Video</span>
+        <span id="status-text" class="status-text" aria-live="polite"></span>
+      </div>
+      <div class="tools">
+        <button id="btn-reload" type="button" data-ob-tour="editor.reload">
+          <span class="btn-icon" aria-hidden="true">&#x21bb;</span>
+          <span class="btn-label" data-i18n="reload">Reload</span>
+        </button>
+        <button id="btn-help" type="button" data-ob-tour="editor.help">
+          <span class="btn-icon" aria-hidden="true">?</span>
+          <span class="btn-label" data-i18n="guide">Guide</span>
+        </button>
+      </div>
+    </header>
+    <main class="stage">
+      <iframe
+        id="editor-frame"
+        data-ob-tour="editor.frame"
+        title="OpenReel Video editor"
+        sandbox="allow-scripts allow-forms allow-popups allow-downloads allow-modals allow-pointer-lock"
+        allow="camera; microphone; display-capture; clipboard-write"
+      ></iframe>
+      <div id="overlay" class="overlay">
+        <div id="overlay-box" class="overlay-box">
+          <p id="overlay-title">OpenReel Video</p>
+          <p id="overlay-text" class="overlay-text" aria-live="polite">Loading&hellip;</p>
+          <button id="btn-retry" type="button" class="retry hidden" data-i18n="retry">Retry</button>
+        </div>
+      </div>
+    </main>
+    <script type="module" src="./app.ts"></script>
+  </body>
+</html>

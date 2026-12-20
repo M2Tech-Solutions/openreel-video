@@ -1,0 +1,49 @@
+{
+  "id": "openreel-tour",
+  "version": 1,
+  "title": {
+    "en": "Welcome to OpenReel Video",
+    "fr": "Bienvenue dans OpenReel Video"
+  },
+  "steps": [
+    {
+      "page": "app:editor",
+      "target": "editor.frame",
+      "title": {
+        "en": "Your video editor",
+        "fr": "Votre éditeur vidéo"
+      },
+      "description": {
+        "en": "The full OpenReel editor runs here: import clips, build your timeline, add text, effects and music, then export MP4 or WebM. Everything stays on this desktop. The editor runs in a secure frame, so browser auto-save is unavailable — save your work with the editor's own project menu as a project file, and reopen that file anytime.",
+        "fr": "L'éditeur OpenReel complet s'affiche ici : importez vos clips, montez votre timeline, ajoutez texte, effets et musique, puis exportez en MP4 ou WebM. Tout reste sur ce bureau. L'éditeur s'exécute dans un cadre sécurisé : l'auto-save navigateur n'est pas disponible — enregistrez votre travail via le menu projet de l'éditeur en fichier projet, puis rouvrez ce fichier à tout moment."
+      },
+      "id": "editor-stage"
+    },
+    {
+      "page": "app:editor",
+      "target": "editor.reload",
+      "title": {
+        "en": "Reload the editor",
+        "fr": "Recharger l'éditeur"
+      },
+      "description": {
+        "en": "If the editor ever freezes, this button reloads it. Save your project as a file first — a reload starts a fresh session without reopening it automatically.",
+        "fr": "Si l'éditeur se fige, ce bouton le recharge. Enregistrez d'abord votre projet en fichier — un rechargement démarre une session fraîche sans le rouvrir automatiquement."
+      },
+      "id": "reload"
+    },
+    {
+      "page": "app:editor",
+      "target": "editor.help",
+      "title": {
+        "en": "Replay this guide",
+        "fr": "Revoir ce guide"
+      },
+      "description": {
+        "en": "Open this guided tour again at any time from the Guide button.",
+        "fr": "Rouvrez cette visite guidée à tout moment avec le bouton Guide."
+      },
+      "id": "guide"
+    }
+  ]
+}

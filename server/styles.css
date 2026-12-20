@@ -1,0 +1,245 @@
+/* Follow the dashboard theme (it defaults to the OS setting): light default
+   plus prefers-color-scheme overrides — never ship your own theme toggle.
+   Every color goes through a variable; a raw hex outside :root is a bug. */
+:root {
+  --bg: #eef0f4;
+  --surface: #ffffff;
+  --text: #171a20;
+  --muted: #5b6472;
+  --border: #d8dde6;
+  --accent: #2563eb;
+  --danger: #b42318;
+  --ok: #12805c;
+  --radius: 8px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1014;
+    --surface: #171b21;
+    --text: #f3f4f6;
+    --muted: #9aa4b2;
+    --border: #2a2f38;
+    --accent: #4a6cf7;
+    --danger: #f97066;
+    --ok: #34d399;
+  }
+}
+:root[data-ob-theme] {
+  --bg: var(--ob-background);
+  --surface: var(--ob-surface);
+  --text: var(--ob-text);
+  --muted: var(--ob-muted);
+  --border: var(--ob-border);
+  --accent: var(--ob-primary);
+}
+
+html,
+body {
+  font-family: system-ui, sans-serif;
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* --- Top bar --- */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 44px;
+  padding: 4px 12px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.brand-name {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.status-text {
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--muted);
+  flex: none;
+}
+
+.dot.busy {
+  background: var(--accent);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+.dot.ok {
+  background: var(--ok);
+}
+
+.dot.bad {
+  background: var(--danger);
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.tools button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 4px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.tools button:hover {
+  border-color: var(--accent);
+}
+
+.btn-icon {
+  font-size: 14px;
+  line-height: 1;
+}
+
+/* --- Stage --- */
+.stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background: var(--bg);
+  /* Narrow panes scroll the editor horizontally instead of letting the
+     upstream welcome layout overlap (user-reported, fixed by min-width). */
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+#editor-frame {
+  display: block;
+  width: 100%;
+  min-width: 820px;
+  height: 100%;
+  border: 0;
+  background: var(--surface);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  padding: 24px;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.overlay-box {
+  max-width: 420px;
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+}
+
+.overlay-box.error {
+  border-color: var(--danger);
+}
+
+.overlay-box p {
+  margin: 0 0 10px;
+}
+
+.overlay-text {
+  color: var(--muted);
+}
+
+.retry {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 4px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.retry:hover {
+  border-color: var(--accent);
+}
+
+.retry.hidden,
+.hidden {
+  display: none;
+}
+
+/* --- Small widths (split pane, mobile) --- */
+@media (max-width: 640px) {
+  .topbar {
+    padding: 4px 8px;
+  }
+
+  .brand-name {
+    font-size: 14px;
+  }
+
+  .tools button {
+    padding: 4px 8px;
+  }
+
+  .btn-label {
+    font-size: 13px;
+  }
+
+  .overlay {
+    padding: 12px;
+  }
+}
